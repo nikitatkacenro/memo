@@ -21,6 +21,9 @@ function App() {
     setLogs(prev => [...prev, newLog]);
   }, []);
 
+
+  const logCount = logs.length;
+
   const formattedLogs = useMemo(() => {
     console.log("Выполняется тяжелое вычисление formattedLogs...");
     return logs.map((log, index) => ({
@@ -28,9 +31,7 @@ function App() {
       text: `[#${index + 1}] ${log}`,
       isEven: (index + 1) % 2 === 0
     }));
-  }, [logs]);
-
-  const logCount = logs.length;
+  }, [logCount]);
 
   return (
     <div style={{ padding: "30px" }}>
