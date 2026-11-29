@@ -30,7 +30,7 @@ function App() {
     }));
   }, [logs]);
 
-  const logCount = useMemo(() => logs.length, [logs]);
+  const logCount = logs.length;
 
   return (
     <div style={{ padding: "30px" }}>
