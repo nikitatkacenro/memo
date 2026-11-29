@@ -1,13 +1,13 @@
-import React, { useState, useCallback } from "react";
+import React, { useState, useCallback, useMemo, memo } from "react";
 import "./App.css";
 
-const RegularComponent = React.memo(({ name }) => {
+const RegularComponent = memo(({ name }) => {
   console.log("RegularComponent перерисован");
 
   return <div>Привет, {name}!</div>;
 });
 
-const LogButton = React.memo(({ onClick }) => {
+const LogButton = memo(({ onClick }) => {
   console.log("LogButton перерисован");
 
   return <button onClick={onClick}>Добавить лог</button>;
